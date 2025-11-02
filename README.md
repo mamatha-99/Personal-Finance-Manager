@@ -1,7 +1,7 @@
 # Personal-Finance-Manager
 Firefly Personal Finance Manager Deployment on AWS
-Project Details
-Overview
+**Project Details**
+**Overview**
 The Firefly Personal Finance project focuses on deploying a powerful, open-source budgeting
 and personal finance management application using AWS cloud infrastructure. The primary
 goal is to build a self-hosted, cloud-accessible version of Firefly III that users can securely
@@ -13,7 +13,7 @@ running in a Virtual Private Cloud (VPC), managing internet routing through IGWs
 tables, and using static IPs to maintain consistency in access. The resulting application allows
 individuals or small teams to gain full control over their financial data, including the ability to
 export, back up, and restore it as needed—all on secure and customizable infrastructure.
-Problem Statement
+**Problem Statement**
 Managing personal and organizational budgets in a secure, transparent, and cost-effective way is
 a common challenge.
 Many popular financial tools (like Mint, YNAB, or other SaaS platforms) come with significant
@@ -29,38 +29,38 @@ deployed, self-managed solution that offers:
 This project addresses that need by hosting Firefly III on AWS using best practices for
 deployment, availability, and backups—empowering users to take control of their financial
 software without relying on third parties.
-AWS Services Used
+**AWS Services Used**
 The following AWS services were chosen based on their reliability, security, and suitability for
 hosting a Dockerized web application:
-Amazon EC2:
+**Amazon EC2:**
 • Provides resizable compute capacity in the cloud. It was used to host the Docker
 containers running Firefly III and MariaDB.
 • EC2 allows easy remote access, scalability, and flexibility in managing the instance
 lifecycle.
-Amazon VPC:
+**Amazon VPC:**
 • A logically isolated network environment that enables control over networking, IP
 ranges, and route tables.
 • It offers enhanced security and traffic routing within the cloud.
-Public Subnets:
+**Public Subnets:**
 • Deployed in two availability zones (us-east-2a and us-east-2b) to increase availability and
 redundancy.
 • These subnets allow internet access to the EC2 instances.
-Internet Gateway (IGW):
+**Internet Gateway (IGW):**
 • Attached to the VPC to allow outbound traffic to and inbound traffic from the internet.
 • This enables remote SSH access and public availability of the Firefly application.
-Route Table:
+**Route Table:**
 • Configured with routes to the local VPC and a default route (0.0.0.0/0) through the
 Internet Gateway.
 • It ensures proper traffic flow for public access.
-Amazon S3:
+**Amazon S3:**
 • Used to back up uploaded files and database dumps.
 • It provides high durability, versioning, encryption, and lifecycle rules to manage cost and
 retention policies efficiently.
-Elastic IP:
+**Elastic IP:**
 • A static IP address that remains constant even when the EC2 instance is stopped or
 restarted.
 • It simplifies access to the application via a fixed URL or DNS.
-Implementation
+**Implementation**
 Step 1: Create a custom VPC and Subnets
 - Go to VPC Dashboard → Create VPC with CIDR block ‘172.31.0.0/16’
 - Create two public subnets: one in ‘us-east-2a' and another in ‘us-east-2b'
